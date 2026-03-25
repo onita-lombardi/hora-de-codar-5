@@ -1,0 +1,253 @@
+<html>
+
+<head>
+
+	<script>
+		var saldo = 100.5; //Float
+		var nome;
+		var entrando_sistema = true;
+		var extrato = [{ operacao: "Saque", valor: 69.5 }, { operacao: "Saque", valor: 30 }, { operacao: "Depósito", valor: 200 }];
+
+		function inicio() {
+
+			if (entrando_sistema) {
+				adquirir_nome();
+			}
+
+			var escolha = parseInt(prompt('Selecione uma opção \n1.) Saldo \n2.) Extrato \n3.) Saque \n4.) Depósito \n5.) Transferência \n6.) Sair'));
+			//Saldo, Extrato, Saque, Depósito, Transferência e Sair
+			switch (escolha) {
+				case 1:
+					ver_saldo();
+					break;
+
+				case 2:
+					exibir_extrato();
+					break;
+
+				case 3:
+					fazer_saque();
+					break;
+
+				case 4:
+					fazer_deposito();
+					break;
+
+				case 5:
+					fazer_transferencia();
+					break;
+
+				case 6:
+					sair();
+					break;
+
+				default:
+					erro();
+					break;
+			}
+		}
+
+		function ver_saldo() {
+
+			let senha = parseInt(prompt("Digite sua senha: "));
+
+			if (senha !== 3589) {
+				alert("Senha incorreta.");
+				ver_saldo();
+			} else {
+				alert('Seu saldo atual é: ' + saldo);
+				inicio();
+			}
+
+		}
+
+		function fazer_deposito() {
+			var deposito = parseFloat(prompt('Qual o valor para depósito?'));
+			// Not a Number
+			if (isNaN(deposito) || deposito === '') {
+				alert('Por favor, informe um número:');
+				fazer_deposito();
+			} else if (deposito <= 0) {
+				nao_autorizada();
+			} else {
+				saldo += deposito;
+				extrato.unshift({ operacao: "Depósito", valor: deposito });
+				ver_saldo();
+			}
+		}
+
+		function fazer_saque() {
+
+			let senha = parseInt(prompt("Digite sua senha: "));
+
+			if (senha !== 3589) {
+				alert("Senha incorreta.");
+				fazer_saque();
+			} else {
+
+				var saque = parseFloat(prompt('Qual o valor para saque?'));
+
+				if (isNaN(saque) || saque === '') {
+					alert('Por favor, informe um número:');
+					fazer_saque();
+				} else if (saque > saldo || saque <= 0) {
+					nao_autorizada();
+				} else {
+					saldo -= saque;
+					extrato.unshift({ operacao: "Saque", valor: saque });
+					ver_saldo();
+				}
+			}
+		}
+
+		function erro() {
+			alert('Por favor, informe um número entre 1 a 6.');
+			inicio();
+		}
+
+		function sair() {
+			var confirma = confirm('Você deseja sair?');
+			if (confirma) {
+				alert(nome + ", foi um prazer ter você por aqui!");
+				window.close();
+			} else {
+				inicio();
+			}
+		}
+
+		function adquirir_nome() {
+
+			do {
+				nome = prompt("Qual o seu nome?");
+
+				if (nome === "" || !isNaN(nome)) {
+					alert("Nome inválido.");
+				} else {
+					alert("Olá " + nome + ", é um prazer ter você por aqui!");
+					entrando_sistema = false;
+				}
+
+			} while (entrando_sistema);
+
+		}
+
+		function exibir_extrato() {
+
+			let senha = parseInt(prompt("Digite sua senha: "));
+
+			if (senha !== 3589) {
+				alert("Senha incorreta.");
+				exibir_extrato();
+			} else {
+
+				let texto = "Extrato\n";
+
+				for (let i = 0; i < extrato.length; i++) {
+					if (i === (extrato.length - 1)) {
+						texto += extrato[i].operacao + " R$ " + extrato[i].valor.toFixed(2) + ".";
+					} else {
+						texto += extrato[i].operacao + " R$ " + extrato[i].valor.toFixed(2) + ";\n";
+					}
+				}
+
+				alert(texto);
+				inicio();
+			}
+		}
+
+		function fazer_transferencia() {
+
+			let senha = parseInt(prompt("Digite sua senha: "));
+
+			if (senha !== 3589) {
+				alert("Senha incorreta.");
+				fazer_transferencia();
+			} else {
+
+				let valor;
+				let num_conta_transferencia;
+				num_conta_transferencia = parseInt(prompt("Digite o número da conta para a transferência:"));
+
+				if (isNaN(num_conta_transferencia) || num_conta_transferencia === "") {
+					nao_autorizada();
+				} else {
+					valor = parseFloat(prompt("Digite o valor da transferência:"));
+					if (isNaN(valor) || valor === "" || valor <= 0 || valor > saldo) {
+						nao_autorizada();
+					} else {
+						saldo -= valor;
+						extrato.unshift({ operacao: "Tranferência", valor: valor });
+						sucesso();
+						inicio();
+					}
+				}
+			}
+		}
+
+		function nao_autorizada() {
+			alert("Operação não autorizada.");
+			inicio();
+		}
+
+		function sucesso() {
+			alert("Operação realizada com sucesso.");
+		}
+
+		inicio();
+
+		// Hora de Codar: O Troco
+
+		// 1.	Ao acessar o sistema, pergunte o nome do usuário e diga 
+		//  "Olá {Nome} é um prazer ter você por aqui!"
+
+		// 2.	Na função "inicio", utilize escolha/caso (switch/case) ou when (quando), 
+		// se possível, para validar a opção escolhida pelo usuário.
+
+		// 3.	Sempre que o usuário for sacar dinheiro, o valor restante não pode ser negativo, 
+		// ou seja, caso o usuário tente sacar mais do que tem em saldo, a ação não deve ocorrer. 
+		// Exiba uma mensagem de "Operação não autorizada".
+
+		// 4.	Ajustar a ortografia da frase 'Por favor, informe um número entre 1 e 4' para 
+		// 'Por favor, informe um número entre 1 a 4'.
+
+		// 5.	Adicionar a opção para ver o extrato (coloque algumas compras ou depósitos fictícios).
+
+		// 6.	Adicionar a opção para fazer uma transferência. A transferência consiste em você 
+		// informar o número de uma conta (pode ser qualquer número, mas obrigatoriamente um número, 
+		// ou seja, nenhum outro caractere deve ser aceito), perguntar o valor da transferência e 
+		// remover o valor da conta da mesma forma como na ação do saldo. Caso o usuário tente 
+		// transferir mais do que tem em saldo, a ação não deve ocorrer. Exiba uma mensagem de 
+		// "Operação não autorizada".
+
+		// 7.	Sempre que o usuário for transferir dinheiro,  o valor a ser transferido não pode ser 
+		// igual ou menor que zero, ou seja, caso o usuário tente transferir mais do que tem em saldo, 
+		// a ação não deve ocorrer. Exiba uma mensagem de "Operação não autorizada".
+
+		// 8.	No menu principal, a ordem das opções deve ser: Saldo, Extrato, Saque, Depósito, 
+		// Transferência e Sair.
+
+		// 9.	Atualize a função "erro" com as novas opções do menu.
+
+		// 10.	Sempre que o usuário for sacar dinheiro, o valor a ser sacado não pode ser igual 
+		// ou menor que zero. Exiba uma mensagem de "Operação não autorizada".
+
+		// 11.	Caso o usuário informe um valor para depósito igual ou menor que zero, não deixe a 
+		// operação ocorrer. Exiba uma mensagem de "Operação não autorizada".
+
+		// 12.	Sempre que o usuário for acessar o saldo, sacar, retirar o extrato ou transferir 
+		// dinheiro é necessário que ele informe uma senha. Essa senha deve ser validada com uma 
+		// condicional. A senha é 3589.
+
+		// 13.	Caso a senha informada não seja a correta, é necessário chamar a função atual novamente. 
+
+		// 14.	Quando o usuário escolher sair do sistema, exiba uma mensagem agradecendo por utilizar 
+		// os serviços do banco: "{Nome}, foi um prazer ter você por aqui!".
+
+	</script>
+</head>
+
+<body>
+
+</body>
+
+</html>
